@@ -1,0 +1,11 @@
+{
+  "installer_built": true,
+  "installer_signed": false,
+  "silent_install_exit_code": 4,
+  "installed_successfully": false,
+  "failure": "Windows execution environment denied Start Menu shortcut creation (IPersistFile::Save 0x80070005) and HKCU uninstall registration (RegCreateKeyEx code 5).",
+  "rollback": "Installer log reports rollback/uninstallation succeeded; installed test application files removed.",
+  "same_version_reinstall_tested": false,
+  "cross_version_upgrade_tested": false,
+  "clean_machine_tested": false
+}

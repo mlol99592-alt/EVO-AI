@@ -70,4 +70,3 @@ python -m venv .venv
 
 `scripts/validate_product.py --cpu` exercises the real UI and preinstalled weights in a disposable profile without downloading models. `scripts/preview_product.py` renders real widgets with synthetic data. The retained `.github/workflows/windows-release.yml` supports Windows builds when publishing is authorized. `ui/premium_shell.py` supplies presentation/history over the existing `CoreWindow` service ownership in `ui/product_window.py`.
 
-

@@ -1,0 +1,33 @@
+{
+  "chat_model": "qwen2.5:0.5b",
+  "embedding_model": "all-minilm:latest",
+  "os_network_disconnected": false,
+  "startup": {
+    "available": true,
+    "managed": true,
+    "message": "Bundled Ollama is running locally with cloud features disabled."
+  },
+  "model_downloads": "confirmed present after real pulls",
+  "restart": {
+    "available": true,
+    "managed": true,
+    "message": "Bundled Ollama is running locally with cloud features disabled."
+  },
+  "stream_chunks": 9,
+  "response": "Hello! How can I assist you today?",
+  "chat_persistence": true,
+  "memory_approval_and_retrieval": true,
+  "real_embedding_dimensions": 384,
+  "rag_retrieval": true,
+  "database_integrity": {
+    "ok": true,
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_errors": []
+  },
+  "python_network_guard": true,
+  "python_blocked_attempts": [],
+  "passed": true,
+  "managed_process_stopped": true
+}

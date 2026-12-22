@@ -1,0 +1,11 @@
+{
+  "product": "Ollama",
+  "version": "0.40.16",
+  "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.16",
+  "asset": "ollama-windows-amd64.zip",
+  "download_url": "https://github.com/ollama/ollama/releases/download/v0.40.16/ollama-windows-amd64.zip",
+  "sha256": "50fcf5ad54277f2fa5d173ebfc93bcb017adbc0c9ef2314daabc96ca9e6aa64e",
+  "published_size": "1.51 GB (as shown on the official release page)",
+  "architecture": "x86_64",
+  "license_url": "https://github.com/ollama/ollama/blob/v0.40.16/LICENSE"
+}

@@ -1,0 +1,498 @@
+{
+  "schema_version": 2,
+  "models": [
+    {
+      "id": "qwen3.5-0.8b",
+      "name": "Qwen 3.5 0.8B",
+      "task": "chat",
+      "ollama_tag": "qwen3.5:0.8b",
+      "size_gb": 1.3,
+      "quantization": "Ollama default; 1.2–1.3GB",
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen3.5",
+      "note": "Small model for low-memory devices.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen 3.5",
+      "capabilities": [
+        "completion",
+        "vision",
+        "thinking"
+      ],
+      "categories": [
+        "general",
+        "writing",
+        "roleplay",
+        "reasoning",
+        "vision",
+        "multilingual",
+        "lightweight"
+      ],
+      "description": "Multimodal local assistant for conversation, writing and reasoning. Roleplay uses configurable prompts, not a specialized roleplay tuning.",
+      "evidence": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "limitations": "Small model for low-memory devices.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen3.5-2b",
+      "name": "Qwen 3.5 2B",
+      "task": "chat",
+      "ollama_tag": "qwen3.5:2b",
+      "size_gb": 3.1,
+      "quantization": "Ollama default; 2.7–3.1GB",
+      "min_ram_gb": 6,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen3.5",
+      "note": "Compact multilingual general model.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen 3.5",
+      "capabilities": [
+        "completion",
+        "vision",
+        "thinking"
+      ],
+      "categories": [
+        "general",
+        "writing",
+        "roleplay",
+        "reasoning",
+        "vision",
+        "multilingual"
+      ],
+      "description": "Multimodal local assistant for conversation, writing and reasoning. Roleplay uses configurable prompts, not a specialized roleplay tuning.",
+      "evidence": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "limitations": "Compact multilingual general model.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen3.5-4b",
+      "name": "Qwen 3.5 4B",
+      "task": "chat",
+      "ollama_tag": "qwen3.5:4b",
+      "size_gb": 4.0,
+      "quantization": "Ollama default; 3.3–4.0GB",
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen3.5",
+      "note": "Upper range for LOW tier; runtime/context memory varies.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen 3.5",
+      "capabilities": [
+        "completion",
+        "vision",
+        "thinking"
+      ],
+      "categories": [
+        "general",
+        "writing",
+        "roleplay",
+        "reasoning",
+        "vision",
+        "multilingual"
+      ],
+      "description": "Multimodal local assistant for conversation, writing and reasoning. Roleplay uses configurable prompts, not a specialized roleplay tuning.",
+      "evidence": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "limitations": "Upper range for LOW tier; runtime/context memory varies.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen3.5-9b",
+      "name": "Qwen 3.5 9B",
+      "task": "chat",
+      "ollama_tag": "qwen3.5:9b",
+      "size_gb": 7.6,
+      "quantization": "Ollama default; 6.6–7.6GB",
+      "min_ram_gb": 16,
+      "min_vram_gb": 8,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen3.5",
+      "note": "General assistant; published Ollama tag size range.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen 3.5",
+      "capabilities": [
+        "completion",
+        "vision",
+        "thinking"
+      ],
+      "categories": [
+        "general",
+        "writing",
+        "roleplay",
+        "reasoning",
+        "vision",
+        "multilingual"
+      ],
+      "description": "Multimodal local assistant for conversation, writing and reasoning. Roleplay uses configurable prompts, not a specialized roleplay tuning.",
+      "evidence": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "limitations": "General assistant; published Ollama tag size range.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen3.5-27b",
+      "name": "Qwen 3.5 27B",
+      "task": "chat",
+      "ollama_tag": "qwen3.5:27b",
+      "size_gb": 20.0,
+      "quantization": "Ollama default; 17–20GB",
+      "min_ram_gb": 40,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen3.5",
+      "note": "For high-memory workstations.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen 3.5",
+      "capabilities": [
+        "completion",
+        "vision",
+        "thinking"
+      ],
+      "categories": [
+        "general",
+        "writing",
+        "roleplay",
+        "reasoning",
+        "vision",
+        "multilingual"
+      ],
+      "description": "Multimodal local assistant for conversation, writing and reasoning. Roleplay uses configurable prompts, not a specialized roleplay tuning.",
+      "evidence": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "limitations": "For high-memory workstations.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen25-coder-0.5b",
+      "name": "Qwen2.5 Coder 0.5B",
+      "task": "code",
+      "ollama_tag": "qwen2.5-coder:0.5b",
+      "size_gb": 0.4,
+      "quantization": "Ollama default; 398MB",
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen2.5-coder",
+      "note": "Very small coding model.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen Coder",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "coding",
+        "lightweight"
+      ],
+      "description": "Code generation, explanation and debugging with local inference.",
+      "evidence": [
+        "https://ollama.com/library/qwen2.5-coder"
+      ],
+      "limitations": "Very small coding model.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen25-coder-1.5b",
+      "name": "Qwen2.5 Coder 1.5B",
+      "task": "code",
+      "ollama_tag": "qwen2.5-coder:1.5b",
+      "size_gb": 1.0,
+      "quantization": "Ollama default; 986MB",
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen2.5-coder",
+      "note": "Compact code model.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen Coder",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "coding",
+        "lightweight"
+      ],
+      "description": "Code generation, explanation and debugging with local inference.",
+      "evidence": [
+        "https://ollama.com/library/qwen2.5-coder"
+      ],
+      "limitations": "Compact code model.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen25-coder-7b",
+      "name": "Qwen2.5 Coder 7B",
+      "task": "code",
+      "ollama_tag": "qwen2.5-coder:7b",
+      "size_gb": 4.7,
+      "quantization": "Ollama default; 4.7GB",
+      "min_ram_gb": 12,
+      "min_vram_gb": 6,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen2.5-coder",
+      "note": "Mid-tier code model.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen Coder",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "coding"
+      ],
+      "description": "Code generation, explanation and debugging with local inference.",
+      "evidence": [
+        "https://ollama.com/library/qwen2.5-coder"
+      ],
+      "limitations": "Mid-tier code model.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen25-coder-14b",
+      "name": "Qwen2.5 Coder 14B",
+      "task": "code",
+      "ollama_tag": "qwen2.5-coder:14b",
+      "size_gb": 9.0,
+      "quantization": "Ollama default; 9.0GB",
+      "min_ram_gb": 20,
+      "min_vram_gb": 12,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen2.5-coder",
+      "note": "Larger code model.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen Coder",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "coding"
+      ],
+      "description": "Code generation, explanation and debugging with local inference.",
+      "evidence": [
+        "https://ollama.com/library/qwen2.5-coder"
+      ],
+      "limitations": "Larger code model.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen25-coder-32b",
+      "name": "Qwen2.5 Coder 32B",
+      "task": "code",
+      "ollama_tag": "qwen2.5-coder:32b",
+      "size_gb": 20.0,
+      "quantization": "Ollama default; 20GB",
+      "min_ram_gb": 40,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen2.5-coder",
+      "note": "Large code model for high-memory hardware.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen Coder",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "coding"
+      ],
+      "description": "Code generation, explanation and debugging with local inference.",
+      "evidence": [
+        "https://ollama.com/library/qwen2.5-coder"
+      ],
+      "limitations": "Large code model for high-memory hardware.",
+      "install_supported": true
+    },
+    {
+      "id": "qwen3-coder-30b",
+      "name": "Qwen3 Coder 30B",
+      "task": "code",
+      "ollama_tag": "qwen3-coder:30b",
+      "size_gb": 19.0,
+      "quantization": "Ollama default; 19GB",
+      "min_ram_gb": 40,
+      "min_vram_gb": 24,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen3-coder",
+      "note": "Advanced coding model; the 480B variant is omitted as it needs at least 250GB memory.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen Coder",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "coding"
+      ],
+      "description": "Code generation, explanation and debugging with local inference.",
+      "evidence": [
+        "https://ollama.com/library/qwen3-coder"
+      ],
+      "limitations": "Advanced coding model; the 480B variant is omitted as it needs at least 250GB memory.",
+      "install_supported": true
+    },
+    {
+      "id": "bge-m3",
+      "name": "BGE-M3 multilingual embeddings",
+      "task": "embed",
+      "ollama_tag": "bge-m3",
+      "size_gb": 1.2,
+      "quantization": "Ollama default; 1.2GB",
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "license": "MIT",
+      "source": "https://ollama.com/library/bge-m3",
+      "note": "Multilingual local embeddings for RAG and memory search when installed.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "BGE",
+      "capabilities": [
+        "embedding"
+      ],
+      "categories": [
+        "embeddings",
+        "multilingual",
+        "lightweight"
+      ],
+      "description": "Semantic search for local documents and personal memory. Not a chat model.",
+      "evidence": [
+        "https://ollama.com/library/bge-m3"
+      ],
+      "limitations": "Multilingual local embeddings for RAG and memory search when installed.",
+      "install_supported": true
+    },
+    {
+      "id": "sdxl-base",
+      "name": "Stable Diffusion XL Base 1.0",
+      "task": "image",
+      "ollama_tag": null,
+      "size_gb": 7.0,
+      "quantization": "fp16",
+      "min_ram_gb": 16,
+      "min_vram_gb": 8,
+      "license": "CreativeML OpenRAIL++-M",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "note": "Image generation is not wired in phase 1; separate local image backend required.",
+      "backend": "comfyui",
+      "format": "safetensors",
+      "family": "Diffusion",
+      "capabilities": [
+        "image_generation"
+      ],
+      "categories": [
+        "image"
+      ],
+      "description": "Optional local image generation through a compatible ComfyUI workflow; never through Ollama chat.",
+      "evidence": [
+        "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
+      ],
+      "limitations": "Requires a separately configured local ComfyUI instance, compatible checkpoint and workflow. Image generation is not wired in phase 1; separate local image backend required.",
+      "install_supported": false
+    },
+    {
+      "id": "flux1-schnell",
+      "name": "FLUX.1 schnell",
+      "task": "image",
+      "ollama_tag": null,
+      "size_gb": 12.0,
+      "quantization": "FP8/quantized variants vary",
+      "min_ram_gb": 32,
+      "min_vram_gb": 16,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "note": "Image generation is not wired in phase 1; memory depends on variant.",
+      "backend": "comfyui",
+      "format": "safetensors",
+      "family": "Diffusion",
+      "capabilities": [
+        "image_generation"
+      ],
+      "categories": [
+        "image"
+      ],
+      "description": "Optional local image generation through a compatible ComfyUI workflow; never through Ollama chat.",
+      "evidence": [
+        "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+      ],
+      "limitations": "Requires a separately configured local ComfyUI instance, compatible checkpoint and workflow. Image generation is not wired in phase 1; memory depends on variant.",
+      "install_supported": false
+    },
+    {
+      "id": "qwen25-05b",
+      "name": "Qwen 2.5 0.5B",
+      "task": "chat",
+      "ollama_tag": "qwen2.5:0.5b",
+      "size_gb": 0.4,
+      "quantization": "Q4_K_M",
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen2.5:0.5b",
+      "note": "Small model; limited reasoning and answer quality.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "Qwen 2.5",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "general",
+        "writing",
+        "roleplay",
+        "multilingual",
+        "lightweight"
+      ],
+      "description": "A small multilingual starter model for basic chat and integration testing.",
+      "evidence": [
+        "https://ollama.com/library/qwen2.5:0.5b"
+      ],
+      "limitations": "Very small model: verify answers; not recommended for complex reasoning.",
+      "install_supported": true
+    },
+    {
+      "id": "all-minilm",
+      "name": "MiniLM local embeddings",
+      "task": "embed",
+      "ollama_tag": "all-minilm:latest",
+      "size_gb": 0.046,
+      "quantization": "F16",
+      "min_ram_gb": 1,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/all-minilm",
+      "note": "512-token context; limited multilingual retrieval quality.",
+      "backend": "ollama",
+      "format": "Ollama managed GGUF",
+      "family": "MiniLM",
+      "capabilities": [
+        "embedding"
+      ],
+      "categories": [
+        "embeddings",
+        "lightweight"
+      ],
+      "description": "Compact local semantic embeddings. Not a text/chat model.",
+      "evidence": [
+        "https://ollama.com/library/all-minilm"
+      ],
+      "limitations": "512-token context; use BGE-M3 for larger multilingual documents.",
+      "install_supported": true
+    }
+  ]
+}

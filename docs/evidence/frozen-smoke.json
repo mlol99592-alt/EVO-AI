@@ -1,0 +1,20 @@
+{
+  "version": "0.3.0",
+  "real_inference_tested": false,
+  "runtime": {
+    "available": true,
+    "managed": true,
+    "message": "Bundled Ollama is running locally with cloud features disabled."
+  },
+  "database": {
+    "ok": true,
+    "integrity": [
+      "ok"
+    ],
+    "foreign_key_errors": []
+  },
+  "icon_loaded": true,
+  "onboarding_pages": 3,
+  "window_closed": true,
+  "passed": true
+}
