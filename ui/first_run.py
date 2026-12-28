@@ -82,7 +82,10 @@ class FirstRunWizard(QWizard):
         page.setTitle("2 of 3 — Choose a model")
         page.setSubTitle("No download starts automatically. A separate click and confirmation are required.")
         layout = QVBoxLayout(page)
+        self._manual_pick=False
+        self._last_pick=None
         self.model_combo = QComboBox()
+        self.model_combo.activated.connect(lambda *_:setattr(self,'_manual_pick',True))
         candidates = [m for m in self.owner.models if m.get("task") == "chat" and m.get("ollama_tag")]
         for model in candidates:
             self.model_combo.addItem(f"{model['name']} — ~{model.get('size_gb', '?')} GB", model)
@@ -143,7 +146,11 @@ class FirstRunWizard(QWizard):
     def _download_selected(self):
         model = self.model_combo.currentData()
         if model:
-            self.owner.download_model_entry(model, parent=self)
+            installed=next((m for m in self.owner.inventory if m['name'].casefold()==model['ollama_tag'].casefold() and not m.get('remote') and 'completion' in m.get('capabilities',[])),None)
+            if installed:
+                self.owner.use_model(installed['name'])
+                self.download_status.setText('Selected for chat.')
+            else:self.owner.download_model_entry(dict(model,activate_after=True),parent=self)
 
     def _refresh_status(self):
         self.engine_label.setText(self.owner.connection.text())
@@ -151,6 +158,13 @@ class FirstRunWizard(QWizard):
         recommendation=self.owner.recommendations.get('chat') or {};model=recommendation.get('model') or {}
         self.recommendation_label.setText('Recommended starter: '+model.get('name','Choose a model in the next step')+'\n'+recommendation.get('reason','Actual performance varies by model and workload.'))
         self.hardware_label.setText(f"OS: {hw.get('os')} ({hw.get('arch')})\nCPU: {hw.get('cpu')}\nRAM: {hw.get('ram_gb') or 0:.1f} GB\nGPU: {gpu}\nFree disk: {hw.get('free_disk_gb') or 0:.1f} GB")
+        if not self._manual_pick and model and self._last_pick!=model['id']:
+            self._last_pick=model['id']
+            idx=next((i for i in range(self.model_combo.count()) if self.model_combo.itemData(i)['id']==model['id']),-1)
+            if idx>=0:self.model_combo.setCurrentIndex(idx)
+        chosen=self.model_combo.currentData() or {}
+        local=any(m['name'].casefold()==chosen.get('ollama_tag','').casefold() and 'completion' in m.get('capabilities',[]) and not m.get('remote') for m in self.owner.inventory)
+        self.download_button.setText('Use installed model' if local else 'Install and use…')
         self.download_button.setEnabled(not (self.owner.downloader and self.owner.downloader.isRunning()))
         if self.owner.downloader and self.owner.downloader.isRunning():
             self.download_status.setText(getattr(self.owner,'_download_status_message','Downloading selected model…'))
@@ -158,7 +172,7 @@ class FirstRunWizard(QWizard):
             self.download_progress.setRange(self.owner.progress.minimum(), self.owner.progress.maximum())
             self.download_progress.setValue(self.owner.progress.value())
         else:
-            self.download_status.setText(getattr(self.owner,'_download_status_message','Choose a model to download, or continue with an installed model.'))
+            self.download_status.setText(getattr(self.owner,'_download_status_message','Choose a model or continue without downloading.'))
             self.download_progress.setVisible(False)
 
     def accept(self):

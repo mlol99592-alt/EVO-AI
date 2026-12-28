@@ -9,13 +9,16 @@ CATEGORIES={'general':('General Chat','محادثة عامة'),'coding':('Coding
  'reasoning':('Reasoning','الاستدلال'),'vision':('Vision','فهم الصور'),'image':('Image Generation','توليد الصور'),
  'embeddings':('Embeddings','البحث الدلالي'),'lightweight':('Lightweight','خفيفة'),'multilingual':('Multilingual','متعددة اللغات')}
 
+def canonical(tag):
+    return (tag if ':' in tag else tag+':latest').casefold()
+
 class ModelRegistry:
     def __init__(self,path=None):
         self.entries=json.loads((path or model_catalog_path()).read_text(encoding='utf-8'))['models']
         self._cache={};self._lock=threading.Lock()
     def lookup(self,tag):
-        normalized=tag if ':' in tag else tag+':latest'
-        return next((m for m in self.entries if m.get('ollama_tag') and (m['ollama_tag'] if ':' in m['ollama_tag'] else m['ollama_tag']+':latest')==normalized),None)
+        normalized=canonical(tag)
+        return next((m for m in self.entries if m.get('ollama_tag') and canonical(m['ollama_tag'])==normalized),None)
     def inspect(self,api):
         rows=api.list_model_details();result=[]
         for model in rows:
@@ -33,13 +36,13 @@ class ModelRegistry:
             result.append({**model,'capabilities':capabilities,'catalog':entry,'remote':bool(detail.get('remote_model') or detail.get('remote_host'))})
         return result
     def search(self,query='',category='',sort='size',installed=(),favorites=(),tab='discover'):
-        rows=[];installed=set(installed);favorites=set(favorites)
+        rows=[];installed={canonical(t) for t in installed};favorites=set(favorites)
         for entry in self.entries:
-            tag=entry.get('ollama_tag') or entry['id'];present=tag in installed or (':' not in tag and tag+':latest' in installed)
+            tag=entry.get('ollama_tag') or entry['id'];present=canonical(tag) in installed
             if tab=='installed' and not present:continue
             if tab=='favorites' and tag not in favorites:continue
             if category and category not in entry.get('categories',[]):continue
-            if query.casefold() not in ' '.join([entry['name'],entry.get('family',''),entry.get('description',''),*entry.get('categories',[])]).casefold():continue
+            if query.casefold() not in ' '.join([entry['name'],entry.get('maker',''),entry.get('ollama_tag') or '',('Hugging Face' if tag.startswith('hf.co/') else ''),entry.get('family',''),entry.get('description',''),*entry.get('categories',[])]).casefold():continue
             rows.append({**entry,'installed':present,'favorite':tag in favorites})
         key={'size':lambda m:m.get('size_gb',0),'requirements':lambda m:m.get('min_ram_gb',0),'name':lambda m:m['name'].casefold(),'capability':lambda m:(-len(m.get('capabilities',[])),m['name'])}.get(sort,lambda m:m['name'])
         return sorted(rows,key=key)

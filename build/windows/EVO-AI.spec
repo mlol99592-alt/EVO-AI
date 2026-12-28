@@ -14,6 +14,7 @@ if not (RUNTIME / "ollama.exe").is_file():
 crypto_datas, crypto_binaries, crypto_hiddenimports = collect_all("cryptography")
 datas = [
     (str(ROOT / "models.json"), "."),
+    (str(ROOT / "assets" / "hf-metadata.json"), "assets"),
     (str(ROOT / "version.json"), "."),
     (str(ROOT / "update-source.json"), "."),
     (str(ROOT / "assets" / "evo-ai-icon-512.png"), "assets"),

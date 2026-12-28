@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$AppVersion = "0.6.0",
+    [string]$AppVersion = "0.7.0",
     [string]$PythonExe = "",
     [string]$InnoCompiler = "",
     [switch]$RefreshOllama
@@ -34,7 +34,7 @@ if ($RefreshOllama -or -not (Test-Path $RuntimeExe) -or -not $runtimeMatchesLock
     $Archive = Join-Path $RuntimeParent $Lock.asset
     $Stage = Join-Path $RuntimeParent "ollama-extract"
     foreach ($target in @($Archive,$Stage,$RuntimeRoot)) { Remove-BuildPath $target }
-    Write-Host "Downloading pinned Ollama $($Lock.version) Windows runtime (~1.51 GB)..."
+    Write-Host "Downloading pinned Ollama $($Lock.version) Windows runtime (~1.81 GB)..."
     Invoke-WebRequest -Uri $Lock.download_url -OutFile $Archive
     $actual = (Get-FileHash -Algorithm SHA256 $Archive).Hash.ToLowerInvariant()
     if ($actual -ne $Lock.sha256) { Remove-BuildPath $Archive; throw "Ollama archive SHA-256 mismatch: $actual" }

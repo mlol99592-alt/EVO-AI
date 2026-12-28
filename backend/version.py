@@ -2,7 +2,7 @@
 import json
 from backend.paths import resource_dir
 
-SOURCE_VERSION = '0.6.0'
+SOURCE_VERSION = '0.7.0'
 
 def app_version() -> str:
     path = resource_dir() / 'version.json'

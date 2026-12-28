@@ -112,9 +112,20 @@ class OllamaBackend:
         for key,value in (options or {}).items():
             if key in {'num_ctx','num_predict','top_p','top_k','seed','repeat_penalty'}:generation[key]=value
         payload={'model':model,'messages':messages,'stream':True,'options':generation}
+        # The 2B GGUF is the low-resource chat pick. Use its native direct
+        # response mode so reasoning cannot exhaust the visible reply budget.
+        if model.casefold()=='hf.co/unsloth/qwen3.5-2b-gguf:q4_k_m':
+            payload['think']=False
+        # This HF template always opens a thinking block. Close it in the
+        # assistant prefix for short budgets so the reply has room to stream.
+        if (model.casefold()=='hf.co/qwen/qwen3-0.6b-gguf:q8_0' and messages
+                and messages[-1].get('role')=='user' and 0<int(generation.get('num_predict') or 0)<=256):
+            payload['messages']=[*messages,{'role':'assistant','content':'<think>\n\n</think>\n\n'}]
+            payload['think']=False
         if response_format=='json':payload['format']='json'
         elif isinstance(response_format,dict):payload['format']=response_format
         finished=False
+        visible=False
         with self._request('/api/chat',payload,timeout=self.timeout) as response:
             for line in response:
                 if cancel is not None and cancel.is_set():break
@@ -123,8 +134,12 @@ class OllamaBackend:
                 except json.JSONDecodeError as e:raise BackendError('Ollama returned malformed streaming data.') from e
                 if obj.get('error'):raise BackendError(obj['error'])
                 content=(obj.get('message') or {}).get('content','')
-                if content:yield content
+                if content:
+                    visible=visible or bool(content.strip())
+                    yield content
                 if obj.get('done'):finished=True;break
+        if finished and not visible and not (cancel is not None and cancel.is_set()):
+            raise BackendError('No answer text was returned. Increase the response limit in Settings or choose a smaller model.')
         if not finished and not (cancel is not None and cancel.is_set()):
             raise BackendError('Ollama closed the chat stream before completion. Please retry.')
     def embed(self,model,texts):
@@ -149,9 +164,31 @@ class OllamaBackend:
         dimensions={len(v) for v in normalized}
         if len(dimensions)!=1:raise BackendError('Embedding vectors have inconsistent dimensions.')
         return normalized
+    def _prepare_hf_metadata(self,tag,cancel):
+        # Some registry metadata responses lack a redirect required by Ollama.
+        # Only seed the exact small, content-addressed files for this download.
+        import hashlib
+        from backend.paths import resource_dir
+        manifest=resource_dir()/'assets'/'hf-metadata.json'
+        entries=json.loads(manifest.read_text(encoding='utf-8')).get(tag,{})
+        for digest,text in entries.items():
+            if cancel is not None and cancel.is_set():return
+            data=text.encode('utf-8')
+            if len(data)>65536 or digest!='sha256:'+hashlib.sha256(data).hexdigest():
+                raise BackendError('Model metadata check failed. Repair the EVO AI installation.')
+            request=urllib.request.Request(self.base+'/api/blobs/'+digest,data=data,
+                headers={'Content-Type':'application/octet-stream'},method='POST')
+            try:
+                with self.opener.open(request,timeout=15) as res:res.read()
+            except OSError as exc:
+                raise BackendError('Local engine could not prepare Hugging Face files. Restart EVO AI and retry.') from exc
+
     def pull_model(self,tag,confirmed_by_user=False,cancel=None):
         if not confirmed_by_user:raise PermissionError('Model downloads require an explicit user click.')
         if not tag or any(c.isspace() for c in tag):raise ValueError('Invalid model tag.')
+        if tag.startswith('hf.co/'):
+            self._prepare_hf_metadata(tag,cancel)
+            if cancel is not None and cancel.is_set():return
         finished=False
         with self._request('/api/pull',{'model':tag,'stream':True},timeout=3600) as response:
             for line in response:

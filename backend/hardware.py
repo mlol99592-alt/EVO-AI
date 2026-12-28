@@ -26,6 +26,12 @@ def _ram_gb():
     return None
 
 def _cpu_name():
+    if os.name=='nt':
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,r'HARDWARE\DESCRIPTION\System\CentralProcessor\0') as key:
+                return str(winreg.QueryValueEx(key,'ProcessorNameString')[0]).strip()
+        except OSError:pass
     name = platform.processor()
     if name: return name
     try:
@@ -69,9 +75,15 @@ def _gpu():
 
 def detect(data_path=None):
     ram=_ram_gb(); gpu=_gpu()
+    import psutil
+    available=psutil.virtual_memory().available/1024**3
+    if data_path:
+        data_path=Path(data_path)
+        while not data_path.exists() and data_path.parent!=data_path:
+            data_path=data_path.parent
     try: disk=shutil.disk_usage(data_path or Path.home()).free/1024**3
     except Exception: disk=None
-    return {'os':platform.system(),'arch':platform.machine().lower(),'cpu':_cpu_name(),'cpu_cores':os.cpu_count(),'ram_gb':ram,'gpu':gpu,'free_disk_gb':disk}
+    return {'os':platform.system(),'arch':platform.machine().lower(),'cpu':_cpu_name(),'cpu_cores':psutil.cpu_count(logical=False) or os.cpu_count(),'available_gb':available,'ram_gb':ram,'gpu':gpu,'free_disk_gb':disk}
 
 def classify(hw):
     v=((hw.get('gpu') or {}).get('vram_gb') or 0); ram=hw.get('ram_gb') or 0
@@ -89,32 +101,58 @@ def capabilities(hw):
       'can_train':{'ok':can_train,'reason':'' if can_train else 'QLoRA training requires a supported NVIDIA GPU with about 8GB+ VRAM.'},
       'low_disk_warning':{'ok':bool((hw.get('free_disk_gb') or 999)<15),'reason':'Less than 15GB free disk space.' if (hw.get('free_disk_gb') or 999)<15 else ''}}
 
-def _fit(model,hw):
-    need=float(model.get('size_gb',0))*HEADROOM; v=((hw.get('gpu') or {}).get('vram_gb') or 0); ram=hw.get('ram_gb') or 0
-    if model.get('min_vram_gb',0)==0 and ram>=max(model.get('min_ram_gb',0),need):return 'cpu','Fits in system RAM; CPU inference may be slower.'
-    if v>=need and v>=model.get('min_vram_gb',0):return 'gpu',f"Fits in {v:.0f}GB GPU memory with the catalog's Q4 estimate."
-    if model.get('task') in ('chat','code','embed') and ram*.6>=need and ram>=model.get('min_ram_gb',0):return 'cpu',f'Likely fits in system RAM ({ram:.0f}GB); CPU inference may be slower.'
-    return None,'Does not fit the estimated memory budget.'
+def fit_model(model,hw,installed=False):
+    """Conservative estimates for a modest context. Never start a download here."""
+    size=float(model.get('size_gb',0))
+    disk=hw.get('free_disk_gb')
+    if not installed and disk is not None and disk<size*HEADROOM:
+        return dict(fits=False,mode=None,reason='Insufficient disk space including download headroom.')
+    ram=float(hw.get('ram_gb') or 0)
+    available=hw.get('available_gb')
+    gpu=hw.get('gpu') or {}
+    vram=0 if hw.get('cpu_only') else float(gpu.get('vram_gb') or 0)
+    need=size*HEADROOM
+    if vram>=max(need,model.get('min_vram_gb',0)) and vram>0 and ram>=3.5:
+        return dict(fits=True,mode='gpu',reason=f'GPU estimate · {vram:.1f} GiB VRAM. Speed depends on the driver and context.')
+    if model.get('task')!='image' and ram+0.25>=model.get('min_ram_gb',0) and ram*0.65>=need:
+        if available is None or available>=need+0.5:
+            return dict(fits=True,mode='cpu',reason=f'CPU estimate · {ram:.1f} GiB RAM. Longer prompts need extra memory.')
+    return dict(fits=False,mode=None,reason='Not enough memory detected for a comfortable fit.')
 
-def fit_model(model,hw):
-    """Return an estimate for a single catalog model without downloading it."""
-    mode,reason=_fit(model,hw)
-    return {'fits':mode is not None,'mode':mode,'reason':reason}
-
-def recommend(hw,models):
-    out={}; caps=capabilities(hw)
+def recommend(hw,models,installed=(),profile='balanced'):
+    """Select per task using a curated priority, resource limits and CPU speed tier."""
+    result={}
+    cores=hw.get('cpu_cores') or 0
+    ram=hw.get('ram_gb') or 0
+    installed={s.casefold() for s in installed}
     for task in ('chat','code','embed','image'):
-        if task=='image' and not caps['can_image']['ok']:
-            out[task]={'model':None,'reason':caps['can_image']['reason']}; continue
         choices=[]
         for m in models:
             if m.get('task')!=task:continue
-            mode,reason=_fit(m,hw)
-            if mode:choices.append((mode=='gpu',float(m.get('size_gb',0)),m,mode,reason))
-        if not choices:out[task]={'model':None,'reason':'No catalog model fits the estimated resources.'};continue
-        _,_,model,mode,reason=max(choices,key=lambda x:(x[0],x[1]))
-        out[task]={'model':model,'mode':mode,'reason':reason}
-    return out
+            if task!='image' and not m.get('install_supported',True):continue
+            tag=(m.get('ollama_tag') or '').casefold()
+            present=tag in installed or (':' not in tag and tag+':latest' in installed)
+            fit=fit_model(m,hw,present)
+            if not fit['fits']:continue
+            size=m['size_gb']
+            gpu=fit['mode']=='gpu'
+            if task in ('chat','code') and profile=='balanced' and not gpu:
+                cap=0.6 if 0<cores<=2 or ram<5 else 2.2 if 0<cores<=4 else 8.0
+                if size>cap:continue
+            score=m.get('preference',min(90,10+size*7.5))
+            if profile=='quick':
+                key=(present,-size,score)
+            elif profile=='quality':
+                key=(score,gpu,present)
+            else:
+                key=(gpu,score+(4 if present else 0),-size)
+            choices.append((key,m,fit))
+        if not choices:
+            result[task]=dict(model=None,reason='No model fits the current memory and storage budget.')
+            continue
+        _,model,fit=max(choices,key=lambda row:row[0])
+        result[task]=dict(model=model,mode=fit['mode'],reason=fit['reason'])
+    return result
 
 def load_models(path):
     with open(path,encoding='utf-8') as f: data=json.load(f)

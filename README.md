@@ -1,4 +1,12 @@
-# EVO AI 0.6.0 — local mission foundation
+# EVO AI 0.7.0
+
+Open Tools → Model Library. Select a task and choose Balanced, Quick setup or Quality. Scan device checks CPU, RAM, GPU, compute mode and free space on the model drive. For a first download, choose Install and use, then confirm the source and size. Installed models can be selected directly. Quick setup favors an installed compatible model. Estimates do not guarantee throughput. Re-index documents if you switch embedding models.
+
+The catalog includes 13 Hugging Face GGUF downloads and local Ollama tags including Qwen4 and Nemotron 3.5. Model weights are separate. Selected metadata layers are packaged to handle registries that return small blobs without a redirect. All model pulls are handled by the local engine. Source links and licenses are listed in models.json. The bundled Windows engine is Ollama 0.40.26.
+
+The catalog has 32 entries, including two external image models.
+
+## Background from version 0.6.0
 
 An offline-first Python/PySide6 assistant with SQLite, a managed local Ollama runtime, document retrieval and workspace tools. This release refines the existing application; it preserves its services, data location and installer identity.
 
@@ -14,7 +22,7 @@ Read [Missions usage, architecture and safety boundaries](docs/MISSIONS.md) and 
 
 ## Try the preview
 
-1. Run `EVO-AI-Setup-0.6.0.exe`, or extract the entire standalone ZIP and open `EVO AI.exe`. Python, Qt and the managed inference runtime are bundled. End users do not need a terminal or development tools.
+1. Run `EVO-AI-Setup-0.7.0.exe`, or extract the entire standalone ZIP and open `EVO AI.exe`. Python, Qt and the managed inference runtime are bundled. End users do not need a terminal or development tools.
 2. The interface is English. Chats can use any language supported by the selected model; no English-only response instruction is added. Arabic and mixed-direction text retain their own text direction.
 3. In onboarding or Model Library, choose a suitable model and explicitly approve its download. Weights are separate from the installer and require internet for the initial download. A local embedding model is also needed for semantic document search.
 4. Select an installed chat model in the header and send a message. For a stalled managed GPU runtime, select Settings → Advanced → CPU compatibility mode, then restart EVO AI.
@@ -50,9 +58,9 @@ Core chat, memory and local retrieval work without cloud services after models a
 
 ## Verification and remaining work
 
-The final Windows build passed **179 tests, with 6 skipped**, plus its frozen self-test. Genuine local mission planning/execution and reviewed Arabic drafting were tested separately on CPU. Separate genuine source-UI chat/RAG CPU inference passed with Qwen 2.5 0.5B and MiniLM, including an Arabic response. Native desktop interaction and real-widget visual review were performed using disposable profiles; screenshots are not inference evidence. GPU inference previously stalled and remains unverified. Live ComfyUI, vision-model quality, signing and clean-machine installation remain open.
+The 0.7.0 Windows build passed **184 tests, with 4 skipped**, plus its frozen self-test. Genuine local mission planning/execution and reviewed Arabic drafting were tested separately on CPU. Separate genuine source-UI chat/RAG CPU inference passed with Qwen 2.5 0.5B and MiniLM, including an Arabic response. Native desktop interaction and real-widget visual review were performed using disposable profiles; screenshots are not inference evidence. GPU inference previously stalled and remains unverified. Live ComfyUI, vision-model quality, signing and clean-machine installation remain open.
 
-The private GitHub repository remains empty by user request. No upload or Actions run occurred. Signed automatic updates, standalone llama.cpp/GGUF import, custom FLUX loaders, OCR, DOCX and training are not completed integrations. This is a product preview, not completion of every requested release gate.
+Signed automatic updates, standalone llama.cpp/GGUF import, custom FLUX loaders, OCR, DOCX and training are not completed integrations. This is a product preview, not completion of every requested release gate.
 
 Read the [product guide](docs/PRODUCT_GUIDE.md), [verification report](docs/RELEASE_VERIFICATION.md) and [remaining work](TODO.md).
 
@@ -65,7 +73,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m backend.main
 .\.venv\Scripts\python.exe -m pytest -q
-.\build\windows\build.ps1 -AppVersion 0.6.0 -PythonExe C:\Path\To\Python312\python.exe -InnoCompiler C:\Path\To\ISCC.exe
+.\build\windows\build.ps1 -AppVersion 0.7.0 -PythonExe C:\Path\To\Python312\python.exe -InnoCompiler C:\Path\To\ISCC.exe
 ```
 
 `scripts/validate_product.py --cpu` exercises the real UI and preinstalled weights in a disposable profile without downloading models. `scripts/preview_product.py` renders real widgets with synthetic data. The retained `.github/workflows/windows-release.yml` supports Windows builds when publishing is authorized. `ui/premium_shell.py` supplies presentation/history over the existing `CoreWindow` service ownership in `ui/product_window.py`.

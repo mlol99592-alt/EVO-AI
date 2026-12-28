@@ -4,7 +4,7 @@
 
 EVO AI is MIT-licensed. This notice lists runtime/build components currently selected for the Windows release configuration; it does not replace upstream license texts or model-specific licenses.
 
-- **Ollama v0.40.16 Windows runtime** — upstream source is MIT licensed by Ollama. The Windows package is retrieved from the official GitHub release and SHA-256 verified during the Windows build. Preserve any upstream `LICENSE`/`NOTICE` files found in the archive and include the upstream license text in the installer. The standalone package may contain backend/vendor binaries with separate terms; inspect the archive's notices before any public/commercial redistribution.
+- **Ollama v0.40.26 Windows runtime** — upstream source is MIT licensed by Ollama. The Windows package is retrieved from the official GitHub release and SHA-256 verified during the Windows build. Preserve any upstream `LICENSE`/`NOTICE` files found in the archive and include the upstream license text in the installer. The standalone package may contain backend/vendor binaries with separate terms; inspect the archive's notices before any public/commercial redistribution.
 - **Qt for Python / PySide6 6.8.3** — Community Edition is offered under LGPLv3/GPLv3; a commercial Qt license is a separate option. The application uses the published PySide6 wheels and dynamically loads Qt libraries. Include the applicable upstream notices and preserve the ability to replace compatible LGPL libraries. Review Qt's current compliance guide before commercial distribution.
 - **PyInstaller 6.22.3** — GPLv2-or-later with a bootloader exception for generated bundles, plus Apache-2.0 for certain files. Its exception permits packaging applications under a different license subject to dependency licenses.
 - **psutil 6.1.1** — BSD 3-Clause.
@@ -16,8 +16,8 @@ EVO AI is MIT-licensed. This notice lists runtime/build components currently sel
 
 ## Upstream references
 
-- Ollama MIT license: https://github.com/ollama/ollama/blob/v0.40.16/LICENSE
-- Ollama v0.40.16 Windows archive/checksum: https://github.com/ollama/ollama/releases/expanded_assets/v0.40.16
+- Ollama MIT license: https://github.com/ollama/ollama/blob/v0.40.26/LICENSE
+- Ollama v0.40.26 Windows archive/checksum: https://github.com/ollama/ollama/releases/expanded_assets/v0.40.26
 - Qt for Python licensing: https://doc.qt.io/qtforpython-6/commercial/index.html
 - PyInstaller licensing: https://pyinstaller.org/en/stable/license.html
 - psutil license: https://github.com/giampaolo/psutil/blob/master/LICENSE

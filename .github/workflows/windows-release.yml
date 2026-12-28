@@ -6,7 +6,7 @@ on:
       app_version:
         description: Application version (MAJOR.MINOR.PATCH)
         required: true
-        default: "0.6.0"
+        default: "0.7.0"
         type: string
   push:
     tags:

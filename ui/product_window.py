@@ -6,7 +6,7 @@ from PySide6.QtCore import Qt,QTimer,Signal,QPropertyAnimation,QEasingCurve
 from PySide6.QtGui import QShortcut,QKeySequence
 from PySide6.QtWidgets import QMainWindow,QWidget,QVBoxLayout,QHBoxLayout,QFrame,QPushButton,QToolButton,QScrollArea,QStackedWidget,QPlainTextEdit,QComboBox,QListWidget,QListWidgetItem,QLineEdit,QProgressBar,QSplitter,QInputDialog,QMessageBox,QApplication,QFileDialog
 from backend.hardware import detect,recommend
-from backend.model_registry import ModelRegistry
+from backend.model_registry import ModelRegistry,canonical
 from backend.chat_session import ChatSessions
 from backend.preferences import MemoryPreferences
 from backend.workspace import Workspace,character_prompt
@@ -34,11 +34,12 @@ class CoreWindow(QMainWindow):
         self.missions=MissionRepository(store);self.missions.recover();self.mission_worker=None
         self.installed_models=[];self.inventory=[];self.pages={};self.download_queue=[];self.download_rows={};self._stream_text='';self._stream_bubble=None;self._request_context=None;self._regenerate_target=None
         self.pending_images=[]
+        self._activate_tags={}
         self.embedding_model=store.get_setting('embedding_model','bge-m3');self.generation={};self.load_preferences();self.setWindowTitle('EVO AI — Local workspace');self.resize(1380,900);self.setMinimumSize(900,640)
         self.build_shell();self._apply_offline_guard();self.apply_appearance();self.refresh_projects();self.refresh_conversations();self.navigate(store.get_setting('startup_page','chat'))
         self.stream_timer=QTimer(self);self.stream_timer.setInterval(45);self.stream_timer.timeout.connect(self.flush_stream)
         self.status_timer=QTimer(self);self.status_timer.setInterval(30000);self.status_timer.timeout.connect(self.refresh_models);self.status_timer.start()
-        self.hw_worker=self.run_task(lambda:detect(self.store.path.parent),self.hardware_loaded)
+        self.scan_device()
         if runtime_manager:self.retry_runtime()
         else:self.refresh_models()
         if run_first_run_wizard:QTimer.singleShot(0,self._maybe_show_first_run)
@@ -66,7 +67,7 @@ class CoreWindow(QMainWindow):
                 page=MissionsPage(self)
             elif name=='models':
                 from ui.model_library import ModelLibraryPage
-                page=ModelLibraryPage(self.store,self.registry,self.hw,self.lang);page.install.connect(self.queue_model_entry);page.remove.connect(self.remove_model);page.use.connect(self.use_model);page.refresh_requested.connect(self.refresh_models);page.set_inventory(self.inventory)
+                page=ModelLibraryPage(self.store,self.registry,self.hw,self.lang);page.install.connect(self.queue_model_entry);page.remove.connect(self.remove_model);page.use.connect(self.use_model);page.refresh_requested.connect(self.refresh_models);page.rescan.connect(self.scan_device);page.set_inventory(self.inventory)
             elif name=='memory':
                 from ui.memory_page import MemoryPage
                 page=MemoryPage(self);page.settings_requested.connect(lambda:self.navigate('settings'))
@@ -110,8 +111,14 @@ class CoreWindow(QMainWindow):
         if callback:worker.result.connect(callback,Qt.ConnectionType.QueuedConnection)
         worker.failed.connect(failed or self.error,Qt.ConnectionType.QueuedConnection);worker.start();return worker
     def error(self,message):self.status.setText('Could not complete: '+message)
+    def scan_device(self):
+        if getattr(self,'hw_worker',None) and self.hw_worker.isRunning():return
+        path=getattr(self.runtime_manager,'model_dir',self.store.path.parent)
+        if 'models' in self.pages:self.pages['models'].device.setText('Checking memory, graphics and storage…')
+        self.hw_worker=self.run_task(lambda:detect(path),self.hardware_loaded)
     def hardware_loaded(self,hw):
-        self.hw=hw;self.recommendations=recommend(hw,self.models)
+        hw['cpu_only']=getattr(self.runtime_manager,'compute_mode','auto')=='cpu'
+        self.hw=hw;self.recommendations=recommend(hw,self.models,self.installed_models)
         if 'models' in self.pages:self.pages['models'].hw=hw;self.pages['models'].render()
     def refresh_models(self):
         if self._close_pending or (self.model_worker and self.model_worker.isRunning()):return
@@ -122,6 +129,18 @@ class CoreWindow(QMainWindow):
         for model in models:
             if 'completion' in model.get('capabilities',[]) and not model.get('remote'):self.model_box.addItem(model['name'])
         if previous in [self.model_box.itemText(i) for i in range(self.model_box.count())]:self.model_box.setCurrentText(previous)
+        for entry in models:
+            name=entry['name']
+            key=canonical(name)
+            if key not in self._activate_tags or entry.get('remote'):continue
+            purpose=self._activate_tags.pop(key)
+            if purpose=='embed' and 'embedding' in entry.get('capabilities',[]):
+                self.store.set_setting('embedding_model',name);self.embedding_model=name
+                self.status.setText('Search model selected. Re-index documents to use it with existing files.')
+            elif purpose!='embed' and 'completion' in entry.get('capabilities',[]):
+                self.model_box.setCurrentText(name);self.store.set_setting('chat_model',name)
+                self.status.setText('Ready for chat · '+name)
+            else:self.error('Installed model did not report the expected capability. Check Model Library.')
         self.model_box.blockSignals(False);self.connection.setText('● Local engine ready'+f'  ·  {len(models)} '+'installed models')
         if 'models' in self.pages:self.pages['models'].set_inventory(models)
     def models_failed(self,message):self.connection.setText('Local engine unavailable — retry in Settings');self.status.setText(message)
@@ -196,9 +215,24 @@ class CoreWindow(QMainWindow):
         if self._close_pending:return
         if not model or not model.get('ollama_tag'):return
         if any(row['ollama_tag']==model['ollama_tag'] for row in self.download_queue) or (self.downloader and self.downloader.isRunning() and self.downloader.tag==model['ollama_tag']):return
-        if QMessageBox.question(parent or self,'EVO AI',f"Download {model['name'] if 'name' in model else model['ollama_tag']} (~{model.get('size_gb','?')} GB) from Ollama’s registry?",QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.Cancel,QMessageBox.StandardButton.Cancel)!=QMessageBox.StandardButton.Yes:return
-        free=shutil.disk_usage(self.store.path.parent).free/1e9
-        if float(model.get('size_gb',0))*1.2>free:self.error('Not enough free disk space for this model.');return
+        tag=model['ollama_tag']
+        source='Hugging Face' if tag.startswith('hf.co/') else 'Ollama'
+        folder=Path(getattr(self.runtime_manager,'model_dir',self.store.path.parent))
+        while not folder.exists() and folder!=folder.parent:folder=folder.parent
+        try:free=shutil.disk_usage(folder).free/1e9
+        except OSError:
+            QMessageBox.warning(parent or self,'Model storage','Cannot check the model drive. Check the storage directory in Settings.');return
+        pending=sum(float(row.get('size_gb',0)) for row in self.download_queue)
+        if self.downloader and self.downloader.isRunning():
+            pending+=float((self.registry.lookup(self.downloader.tag) or {}).get('size_gb',0))
+        if (float(model.get('size_gb',0))+pending)*1.2>free:
+            QMessageBox.warning(parent or self,'Model storage','Not enough space for this model and the download queue.');return
+        action='Install and select' if model.get('activate_after') else 'Install'
+        details=f"{action} {model.get('name',tag)}?\n\n{source}  ·  ~{model.get('size_gb','?')} GB  ·  {model.get('license','See model details')}\n{tag}"
+        if model.get('activate_after') and model.get('task')=='embed':details+='\nRe-index existing documents after changing the search model.'
+        from backend.hardware import fit_model
+        if not fit_model(model,self.hw)['fits']:details+='\nThis model may exceed available memory. It may be slow or fail to load.'
+        if QMessageBox.question(parent or self,'Install model',details,QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.Cancel,QMessageBox.StandardButton.Cancel)!=QMessageBox.StandardButton.Yes:return
         self.navigate('downloads')
         item=QListWidgetItem(model['ollama_tag']+' · '+'Queued');item.setData(Qt.ItemDataRole.UserRole,model);self.download_list.addItem(item);self.download_rows[model['ollama_tag']]=item
         self.download_queue.append(model);self.start_next_download()
@@ -210,7 +244,14 @@ class CoreWindow(QMainWindow):
     def download_progress(self,status,completed,total):
         if total:self.progress.setRange(0,100);self.progress.setValue(min(100,round(completed/total*100)))
         self.current_download_item.setText(self.downloader.tag+' · '+status+(f' · {completed/1e9:.2f}/{total/1e9:.2f} GB' if total else ''));self.status.setText(status)
-    def download_done(self,tag):self.progress.hide();self.current_download_item.setText(tag+' · '+'Installed');self.refresh_models()
+    def download_done(self,tag):
+        model=self.current_download_item.data(Qt.ItemDataRole.UserRole) or {}
+        if model.get('activate_after'):self._activate_tags[canonical(tag)]=model.get('task','chat')
+        self.progress.hide();self.current_download_item.setText(tag+' · Installed')
+        if self.model_worker and self.model_worker.isRunning():
+            self.model_worker.finished.connect(lambda:QTimer.singleShot(25,self.refresh_models))
+        else:self.refresh_models()
+        self.scan_device()
     def download_failed(self,message):self.progress.hide();self.current_download_item.setText(self.downloader.tag+' · '+message);self.error(message)
     def cancel_download(self):
         if self.downloader and self.downloader.isRunning():self.downloader.stop()

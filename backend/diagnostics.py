@@ -60,6 +60,13 @@ def run_self_test(report_path: str) -> int:
             for page in ('models','memory','projects','notes','tasks','documents','code','images','roleplay','settings','downloads','missions','chat'):
                 window.navigate(page)
                 report['product_pages'].append(page)
+            library=window.pages['models']
+            library.origin.setCurrentText('Hugging Face')
+            report['hf_count']=sum((m.get('ollama_tag') or '').startswith('hf.co/') for m in library.registry.entries)
+            report['model_count']=len(library.registry.entries)
+            report['hf_metadata']=(resource_dir()/'assets'/'hf-metadata.json').is_file()
+            report['picker_ready']=bool(library.pick and library.action.isEnabled())
+            library.origin.setCurrentText('All sources')
             deadline = time.monotonic() + 25
             timer = QTimer()
             timer.setInterval(100)
@@ -78,7 +85,7 @@ def run_self_test(report_path: str) -> int:
             timer.start()
             app.exec()
             report['window_closed'] = not window.isVisible()
-            report['passed'] = bool(result.available and report['database']['ok'] and report['icon_loaded'] and report['window_closed'] and report['bundled_fonts_loaded'] and report['cjk_font_loaded'] and report['interface_language']=='en' and report['application_layout']=='LTR' and len(report['product_pages'])==13 and report['onboarding_pages'] == 3 and report['mission_foundation'] and report['mission_output_waited_for_review'] and not report.get('worker_timeout'))
+            report['passed'] = bool(report['hf_metadata'] and report['hf_count']>=13 and result.available and report['database']['ok'] and report['icon_loaded'] and report['window_closed'] and report['bundled_fonts_loaded'] and report['cjk_font_loaded'] and report['interface_language']=='en' and report['application_layout']=='LTR' and len(report['product_pages'])==13 and report['onboarding_pages'] == 3 and report['mission_foundation'] and report['mission_output_waited_for_review'] and not report.get('worker_timeout'))
     except Exception as exc:
         report.update(passed=False, error=str(exc))
     finally:

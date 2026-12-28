@@ -35,7 +35,8 @@
         "https://ollama.com/library/qwen3.5"
       ],
       "limitations": "Small model for low-memory devices.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen3.5-2b",
@@ -70,7 +71,8 @@
         "https://ollama.com/library/qwen3.5"
       ],
       "limitations": "Compact multilingual general model.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen3.5-4b",
@@ -105,7 +107,8 @@
         "https://ollama.com/library/qwen3.5"
       ],
       "limitations": "Upper range for LOW tier; runtime/context memory varies.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen3.5-9b",
@@ -140,7 +143,8 @@
         "https://ollama.com/library/qwen3.5"
       ],
       "limitations": "General assistant; published Ollama tag size range.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen3.5-27b",
@@ -175,7 +179,8 @@
         "https://ollama.com/library/qwen3.5"
       ],
       "limitations": "For high-memory workstations.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen25-coder-0.5b",
@@ -204,7 +209,8 @@
         "https://ollama.com/library/qwen2.5-coder"
       ],
       "limitations": "Very small coding model.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen25-coder-1.5b",
@@ -233,7 +239,8 @@
         "https://ollama.com/library/qwen2.5-coder"
       ],
       "limitations": "Compact code model.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen25-coder-7b",
@@ -261,7 +268,8 @@
         "https://ollama.com/library/qwen2.5-coder"
       ],
       "limitations": "Mid-tier code model.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen25-coder-14b",
@@ -289,7 +297,8 @@
         "https://ollama.com/library/qwen2.5-coder"
       ],
       "limitations": "Larger code model.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen25-coder-32b",
@@ -317,7 +326,8 @@
         "https://ollama.com/library/qwen2.5-coder"
       ],
       "limitations": "Large code model for high-memory hardware.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "qwen3-coder-30b",
@@ -345,7 +355,8 @@
         "https://ollama.com/library/qwen3-coder"
       ],
       "limitations": "Advanced coding model; the 480B variant is omitted as it needs at least 250GB memory.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "bge-m3",
@@ -375,7 +386,8 @@
         "https://ollama.com/library/bge-m3"
       ],
       "limitations": "Multilingual local embeddings for RAG and memory search when installed.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "BAAI"
     },
     {
       "id": "sdxl-base",
@@ -403,7 +415,8 @@
         "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
       ],
       "limitations": "Requires a separately configured local ComfyUI instance, compatible checkpoint and workflow. Image generation is not wired in phase 1; separate local image backend required.",
-      "install_supported": false
+      "install_supported": false,
+      "maker": "Stability AI"
     },
     {
       "id": "flux1-schnell",
@@ -431,7 +444,8 @@
         "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
       ],
       "limitations": "Requires a separately configured local ComfyUI instance, compatible checkpoint and workflow. Image generation is not wired in phase 1; memory depends on variant.",
-      "install_supported": false
+      "install_supported": false,
+      "maker": "Black Forest Labs"
     },
     {
       "id": "qwen25-05b",
@@ -463,7 +477,8 @@
         "https://ollama.com/library/qwen2.5:0.5b"
       ],
       "limitations": "Very small model: verify answers; not recommended for complex reasoning.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Alibaba"
     },
     {
       "id": "all-minilm",
@@ -492,7 +507,562 @@
         "https://ollama.com/library/all-minilm"
       ],
       "limitations": "512-token context; use BGE-M3 for larger multilingual documents.",
-      "install_supported": true
+      "install_supported": true,
+      "maker": "Sentence Transformers"
+    },
+    {
+      "id": "local-0",
+      "name": "Qwen3 · 0.6B",
+      "task": "chat",
+      "ollama_tag": "hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0",
+      "size_gb": 0.64,
+      "quantization": "Q8_0",
+      "min_ram_gb": 3,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+      "note": "Compact conversations and brief replies on older PCs.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Qwen3",
+      "maker": "Alibaba",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "lightweight",
+        "coding"
+      ],
+      "description": "Compact conversations and brief replies on older PCs.",
+      "evidence": [
+        "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 13
+    },
+    {
+      "id": "local-1",
+      "name": "Qwen3 Embedding · 0.6B",
+      "task": "embed",
+      "ollama_tag": "hf.co/Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0",
+      "size_gb": 0.64,
+      "quantization": "Q8_0",
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF",
+      "note": "Multilingual document search. Re-index documents after switching.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Qwen3 Embedding",
+      "maker": "Alibaba",
+      "capabilities": [
+        "embedding"
+      ],
+      "categories": [
+        "embeddings",
+        "multilingual",
+        "lightweight"
+      ],
+      "description": "Multilingual document search. Re-index documents after switching.",
+      "evidence": [
+        "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 55
+    },
+    {
+      "id": "local-2",
+      "name": "Qwen3.5 · 2B GGUF",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/Qwen3.5-2B-GGUF:Q4_K_M",
+      "size_gb": 1.95,
+      "quantization": "Q4_K_M",
+      "min_ram_gb": 6,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
+      "note": "Compact multilingual chat from Unsloth for everyday writing.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Qwen3.5",
+      "maker": "Alibaba",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "lightweight",
+        "vision",
+        "coding"
+      ],
+      "description": "Compact multilingual chat from Unsloth for everyday writing.",
+      "evidence": [
+        "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 26
+    },
+    {
+      "id": "local-3",
+      "name": "Qwen3.5 · 9B GGUF",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M",
+      "size_gb": 6.6,
+      "quantization": "Q4_K_M",
+      "min_ram_gb": 12,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF",
+      "note": "Unsloth edition for writing, code and document questions.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Qwen3.5",
+      "maker": "Alibaba",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "vision",
+        "coding"
+      ],
+      "description": "Unsloth edition for writing, code and document questions.",
+      "evidence": [
+        "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 65
+    },
+    {
+      "id": "local-4",
+      "name": "Qwen3.6 · 27B",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/Qwen3.6-27B-GGUF:Q4_K_M",
+      "size_gb": 17.75,
+      "quantization": "Q4_K_M",
+      "min_ram_gb": 32,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF",
+      "note": "Dense reasoning and code review for high-memory workstations.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Qwen3.6",
+      "maker": "Alibaba",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "vision",
+        "coding"
+      ],
+      "description": "Dense reasoning and code review for high-memory workstations.",
+      "evidence": [
+        "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 77
+    },
+    {
+      "id": "local-5",
+      "name": "Qwen3.6 · 35B A3B",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_M",
+      "size_gb": 23.04,
+      "quantization": "UD-Q4_K_M",
+      "min_ram_gb": 32,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "note": "Mixture of experts for complex coding and long-form work.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Qwen3.6",
+      "maker": "Alibaba",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "vision",
+        "coding"
+      ],
+      "description": "Mixture of experts for complex coding and long-form work.",
+      "evidence": [
+        "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 80
+    },
+    {
+      "id": "local-6",
+      "name": "Nemotron 3 Nano · 4B",
+      "task": "chat",
+      "ollama_tag": "hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M",
+      "size_gb": 2.84,
+      "quantization": "Q4_K_M",
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "license": "NVIDIA Nemotron Open Model License",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+      "note": "NVIDIA’s compact model for local analysis and instructions.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Nemotron 3 Nano",
+      "maker": "NVIDIA",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "lightweight",
+        "coding"
+      ],
+      "description": "NVIDIA’s compact model for local analysis and instructions.",
+      "evidence": [
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 36
+    },
+    {
+      "id": "local-7",
+      "name": "Nemotron 3 Nano · 30B A3B",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF:Q4_K_M",
+      "size_gb": 24.58,
+      "quantization": "Q4_K_M",
+      "min_ram_gb": 40,
+      "min_vram_gb": 0,
+      "license": "NVIDIA Open Model License",
+      "source": "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF",
+      "note": "Unsloth quantization for planning and reasoning.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Nemotron 3 Nano",
+      "maker": "NVIDIA",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "coding"
+      ],
+      "description": "Unsloth quantization for planning and reasoning.",
+      "evidence": [
+        "https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 78
+    },
+    {
+      "id": "local-8",
+      "name": "Gemma 4 · E4B",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/gemma-4-E4B-it-GGUF:Q4_K_M",
+      "size_gb": 5.97,
+      "quantization": "Q4_K_M",
+      "min_ram_gb": 12,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+      "note": "A compact Google model for general writing and visual questions.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Gemma 4",
+      "maker": "Google",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "vision",
+        "coding"
+      ],
+      "description": "A compact Google model for general writing and visual questions.",
+      "evidence": [
+        "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 56
+    },
+    {
+      "id": "local-9",
+      "name": "Qwen3 Coder Next · 80B",
+      "task": "code",
+      "ollama_tag": "hf.co/unsloth/Qwen3-Coder-Next-GGUF:UD-Q4_K_M",
+      "size_gb": 49.31,
+      "quantization": "UD-Q4_K_M",
+      "min_ram_gb": 80,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF",
+      "note": "Repository-scale coding and agent tasks for large workstations.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Qwen3 Coder Next",
+      "maker": "Alibaba",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "coding",
+        "reasoning"
+      ],
+      "description": "Repository-scale coding and agent tasks for large workstations.",
+      "evidence": [
+        "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 97
+    },
+    {
+      "id": "local-10",
+      "name": "Qwen3.8 · 27B",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M",
+      "size_gb": 17.5,
+      "quantization": "UD-Q4_K_M",
+      "min_ram_gb": 32,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+      "note": "Advanced reasoning, multilingual writing and coding.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Qwen3.8",
+      "maker": "Alibaba",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "vision",
+        "coding"
+      ],
+      "description": "Advanced reasoning, multilingual writing and coding.",
+      "evidence": [
+        "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 87
+    },
+    {
+      "id": "local-11",
+      "name": "Nemotron 3.5 Lightning · 30B A3B",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:UD-Q4_K_M",
+      "size_gb": 25.27,
+      "quantization": "UD-Q4_K_M",
+      "min_ram_gb": 40,
+      "min_vram_gb": 0,
+      "license": "OpenMDW-1.1",
+      "source": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+      "note": "Sparse NVIDIA model for multi-step reasoning.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Nemotron 3.5 Lightning",
+      "maker": "NVIDIA",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "coding"
+      ],
+      "description": "Sparse NVIDIA model for multi-step reasoning.",
+      "evidence": [
+        "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+        "https://openmdw.ai/license/1-1/"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 85
+    },
+    {
+      "id": "local-12",
+      "name": "Nemotron 3.5 Bolt · E4B",
+      "task": "chat",
+      "ollama_tag": "hf.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF:UD-Q4_K_XL",
+      "size_gb": 6.06,
+      "quantization": "UD-Q4_K_XL",
+      "min_ram_gb": 12,
+      "min_vram_gb": 0,
+      "license": "OpenMDW-1.1",
+      "source": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+      "note": "Efficient chat and image understanding from NVIDIA.",
+      "backend": "ollama",
+      "format": "GGUF",
+      "family": "Nemotron 3.5 Bolt",
+      "maker": "NVIDIA",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "vision",
+        "coding"
+      ],
+      "description": "Efficient chat and image understanding from NVIDIA.",
+      "evidence": [
+        "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
+        "https://openmdw.ai/license/1-1/"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 58
+    },
+    {
+      "id": "local-13",
+      "name": "Qwen4 · 35B A3B",
+      "task": "chat",
+      "ollama_tag": "qwen4:35b-a3b",
+      "size_gb": 37,
+      "quantization": "Ollama default",
+      "min_ram_gb": 56,
+      "min_vram_gb": 0,
+      "license": "Apache-2.0",
+      "source": "https://ollama.com/library/qwen4:35b-a3b",
+      "note": "Flagship local model for complex reasoning and coding. Large download.",
+      "backend": "ollama",
+      "format": "Ollama",
+      "family": "Qwen4",
+      "maker": "Alibaba",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "vision",
+        "coding"
+      ],
+      "description": "Flagship local model for complex reasoning and coding. Large download.",
+      "evidence": [
+        "https://ollama.com/library/qwen4:35b-a3b",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 96
+    },
+    {
+      "id": "local-14",
+      "name": "Nemotron 3.5 Bolt · E2B",
+      "task": "chat",
+      "ollama_tag": "nemotron-3.5-bolt:e2b",
+      "size_gb": 4.1,
+      "quantization": "Ollama default",
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "license": "OpenMDW-1.1",
+      "source": "https://ollama.com/library/nemotron-3.5-bolt:e2b",
+      "note": "Efficient text assistant for short questions and everyday tasks.",
+      "backend": "ollama",
+      "format": "Ollama",
+      "family": "Nemotron 3.5 Bolt",
+      "maker": "NVIDIA",
+      "capabilities": [
+        "completion"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "coding"
+      ],
+      "description": "Efficient text assistant for short questions and everyday tasks.",
+      "evidence": [
+        "https://ollama.com/library/nemotron-3.5-bolt:e2b",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+        "https://openmdw.ai/license/1-1/"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 38
+    },
+    {
+      "id": "local-15",
+      "name": "Nemotron 3.5 Super · 120B",
+      "task": "chat",
+      "ollama_tag": "nemotron-3.5-super:120b",
+      "size_gb": 90,
+      "quantization": "Ollama default",
+      "min_ram_gb": 128,
+      "min_vram_gb": 0,
+      "license": "OpenMDW-1.1",
+      "source": "https://ollama.com/library/nemotron-3.5-super:120b",
+      "note": "Large vision and reasoning model for specialist workstations.",
+      "backend": "ollama",
+      "format": "Ollama",
+      "family": "Nemotron 3.5 Super",
+      "maker": "NVIDIA",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "categories": [
+        "general",
+        "reasoning",
+        "multilingual",
+        "vision",
+        "coding"
+      ],
+      "description": "Large vision and reasoning model for specialist workstations.",
+      "evidence": [
+        "https://ollama.com/library/nemotron-3.5-super:120b",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+        "https://openmdw.ai/license/1-1/"
+      ],
+      "limitations": "Requires a recent local engine. Available features are checked after installation. Memory use grows with context.",
+      "install_supported": true,
+      "preference": 98
     }
   ]
 }
